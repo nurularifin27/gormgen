@@ -1,0 +1,26 @@
+# .gormgen.yaml — Contoh konfigurasi gormgen
+# Simpan di root project kamu.
+# Semua field bisa di-override dengan flag CLI.
+
+# Database
+dsn: "postgres://user:pass@localhost:5432/mydb"
+driver: postgres   # postgres | mysql | sqlite
+
+# Tabel yang dikecualikan (default sudah include ini semua)
+exclude:
+  - schema_migrations
+  - goose_db_version
+  - migrations
+
+# Output paths
+entity:
+  out: ./internal/entity   # default: ./internal/entity
+
+query:
+  out: ./internal/query    # default: ./internal/query
+
+# Uncomment untuk generate tabel spesifik saja:
+# tables:
+#   - users
+#   - orders
+#   - products
